@@ -1,0 +1,260 @@
+{
+  "_instructions": {
+    "how_to_use": "Add your products inside the \"products\" array below. Delete \"_skip\": true on each real product (or copy the template object). Relative file paths resolve from the project root (for example: \"products/my-product.png\").",
+    "required_fields": ["name", "category"],
+    "optional_fields": [
+      "slug (auto-generated from name if omitted)",
+      "activeIngredient",
+      "description (supports markdown: **bold**, *italic*, ### headings, - bullet lists)",
+      "modeOfAction",
+      "imagePath (path to PNG/JPG/WEBP relative to project root)",
+      "packSizes (array of strings, e.g. [\"100ml\", \"250ml\", \"500ml\", \"1Ltr\"])",
+      "dosageTable (array of { crop, pest, dosage, water })",
+      "brochurePath (optional path to a PDF relative to project root)"
+    ],
+    "existing_sanity_categories": [
+      "Fungicide",
+      "Insecticides",
+      "Plant Growth Regulator",
+      "Silicon Based Regulator"
+    ],
+    "note_on_categories": "Use an exact existing category name above to link to it, or type a new category name and the import script will create it automatically.",
+    "note_on_duplicates": "Existing products with the same slug are skipped by default so live data is not overwritten. Pass --update to the script to overwrite matching slugs."
+  },
+  "products": [
+    {
+      "name": "ERIGIN-C",
+      "slug": "erigin-c",
+      "category": "Plant Growth Regulator",
+      "activeIngredient": "Gibberellic Acid 0.001% L",
+      "description": "**ERIGIN-C** is a plant growth regulator formulated with **Gibberellic Acid 0.001% L** that stimulates and regulates plant growth by enhancing photosynthesis and metabolic activity. It promotes healthy development of stems, leaves and roots while helping reduce flower and fruit drop.\n\n### Key Features & Benefits\n\n- Stimulates and regulates plant growth.\n- Enhances photosynthesis and plant metabolism.\n- Promotes cell growth and elongation.\n- Supports healthy development of stems, leaves and roots.\n- Helps reduce flower and fruit drop.\n- Improves the quality of agricultural produce.\n- Supports higher crop yields and productivity.\n\n### Recommended Crops\n\nPaddy, Sugarcane, Cotton, Groundnut, Banana, Tomato, Potato, Cabbage, Cauliflower, Grape, Brinjal, Bhindi and Tea.\n\n### Method of Application\n\nFoliar Spray\n\n### Directions for Use\n\nMix the recommended dose in an appropriate quantity of water, stir thoroughly and apply uniformly using a knapsack sprayer.",
+      "modeOfAction": "ERIGIN-C acts as a metabolic enhancer that stimulates and regulates plant growth. It enhances photosynthesis and plant metabolism, promotes cell growth in stems, leaves and roots, and helps reduce flower and fruit drop, supporting improved produce quality and crop yields.",
+      "imagePath": "products/erigin-c.png",
+      "packSizes": ["250ml", "500ml", "1Ltr"],
+      "dosageTable": [
+        {
+          "crop": "Paddy, Sugarcane, Cotton, Groundnut, Banana, Tomato, Potato, Cabbage, Cauliflower, Grape, Brinjal, Bhindi, Tea",
+          "pest": "Plant Growth Regulation",
+          "dosage": "500 ml/Acre",
+          "water": "As per label recommendation"
+        }
+      ],
+      "brochurePath": ""
+    },
+    {
+      "name": "ERIPIO",
+      "slug": "eripio",
+      "category": "Insecticides",
+      "activeIngredient": "Emamectin Benzoate 1.9% EC",
+      "description": "**ERIPIO** is an insecticide and acaricide formulated with **Emamectin Benzoate 1.9% EC**. It is designed to manage a range of agricultural pests by disrupting their nervous system and inhibiting feeding activity.\n\n### Key Features & Benefits\n\n- Helps manage a broad range of agricultural pests.\n- Disrupts the nervous system of susceptible pests.\n- Promotes rapid cessation of feeding in affected insects.\n- Helps reduce pest-related crop damage.\n- Suitable for foliar application.\n- Supports crop protection and productivity.\n\n### Target Pests\n\n- Lepidoptera\n- Diptera\n- Homoptera\n- Thysanoptera\n- Coleoptera\n- Mites\n\n### Crops Listed in Product Information\n\nCotton, Safflower, Soybean, Groundnuts, Vegetables and Horticultural Crops.\n\n### Method of Application\n\nFoliar Spray\n\n### Directions for Use\n\nFollow the approved product label for crop-specific dosage, application instructions, safety precautions and pre-harvest intervals.",
+      "modeOfAction": "ERIPIO interferes with neurotransmission in susceptible pests by affecting glutamate-mediated chloride channels in the nervous system. This disrupts normal nerve and muscle activity, leading to feeding cessation, paralysis and eventual death of affected pests.",
+      "imagePath": "products/eripio.png",
+      "packSizes": [],
+      "dosageTable": [
+        {
+          "crop": "Cotton, Safflower, Soybean, Groundnuts, Vegetables, Horticultural Crops",
+          "pest": "Lepidoptera, Diptera, Homoptera, Thysanoptera, Coleoptera and Mites",
+          "dosage": "150 ml/Acre",
+          "water": "200 Litres"
+        }
+      ],
+      "brochurePath": ""
+    },
+    {
+      "name": "ECTIN-5% SG",
+      "slug": "ectin-5-sg",
+      "category": "Insecticides",
+      "activeIngredient": "Emamectin Benzoate 5% SG",
+      "description": "**ECTIN-5% SG** is a multipurpose agricultural insecticide and larvicide formulated with **Emamectin Benzoate 5% SG**. Its soluble granule formulation helps manage destructive caterpillars, bollworms and borers that affect agricultural crops.\n\n### Key Features & Benefits\n\n- Helps control destructive larval pests.\n- Effective against susceptible bollworms, borers and caterpillars.\n- Helps reduce feeding damage caused by insect larvae.\n- Soluble granule formulation for convenient application.\n- Helps protect crop quality and productivity.\n- Suitable for foliar application.\n\n### Target Pests\n\n- Bollworm\n- Pink Bollworm\n- American Bollworm\n- Pod Borer\n- Fruit Borer\n- Shoot Borer\n- Caterpillar\n- Tobacco Caterpillar\n- Diamondback Moth (DBM)\n\n### Recommended Crops\n\nCotton, Red Gram, Black Gram, Green Gram, Tomato, Chilli, Okra, Soybean and Cabbage.\n\n### Method of Application\n\nFoliar Spray\n\n### Directions for Use\n\nFollow the approved product label for crop-specific dosage, water requirements, application instructions, safety precautions and pre-harvest intervals.",
+      "modeOfAction": "ECTIN-5% SG acts on the nervous system of susceptible insect larvae by affecting glutamate-gated chloride channels. This interferes with normal nerve and muscle function, resulting in feeding cessation, paralysis and eventual death of affected larvae.",
+      "imagePath": "products/3.png",
+      "packSizes": ["100gm", "250gm", "500gm", "1kg"],
+      "dosageTable": [
+        {
+          "crop": "Cotton, Red Gram, Black Gram, Green Gram, Tomato, Chilli, Okra, Soybean, Cabbage",
+          "pest": "Bollworm, Pink Bollworm, American Bollworm, Pod Borer, Fruit Borer, Shoot Borer, Caterpillar, Tobacco Caterpillar, Diamondback Moth",
+          "dosage": "80-100 gm/Acre",
+          "water": "As per label recommendation"
+        }
+      ],
+      "brochurePath": ""
+    },
+    {
+      "name": "PROCYN-EC",
+      "slug": "procyn-ec",
+      "category": "Insecticides",
+      "activeIngredient": "Profenofos 40% + Cypermethrin 4% EC",
+      "description": "**PROCYN-EC** is a broad-spectrum foliar insecticide formulated with **Profenofos 40% + Cypermethrin 4% EC**. Its dual-action formulation combines insecticidal and acaricidal properties to help manage caterpillars, bollworms, aphids, mites and other sucking pests.\n\n### Key Features & Benefits\n\n- Broad-spectrum insect and mite control.\n- Strong ovicidal, larvicidal and acaricidal properties.\n- Rapid knockdown action against susceptible insect pests.\n- Helps control difficult-to-manage bollworms.\n- Penetrating action helps control insects on both upper and lower leaf surfaces.\n- Combines contact and stomach action.\n- Provides residual activity against susceptible pests.\n- Helps protect crops from insect-related damage.\n\n### Target Pests\n\n- Bollworms\n- Caterpillars\n- Aphids\n- Mites\n- Other Sucking Pests\n\n### Crops Listed in Product Information\n\nCotton, Sugarcane and Rice.\n\n### Method of Application\n\nFoliar Spray\n\n### Directions for Use\n\nFollow the approved product label for crop-specific dosage, application instructions, safety precautions and pre-harvest intervals.",
+      "modeOfAction": "PROCYN-EC combines two non-systemic insecticides with complementary modes of action. Profenofos acts through contact and stomach action and exhibits ovicidal activity against lepidopteran eggs. Cypermethrin provides strong contact action, rapid knockdown and residual activity, along with a repellent effect on flying moths.",
+      "imagePath": "products/4.png",
+      "packSizes": [],
+      "dosageTable": [
+        {
+          "crop": "Cotton, Sugarcane, Rice",
+          "pest": "Bollworms, Caterpillars, Aphids, Mites and Other Sucking Pests",
+          "dosage": "400-600 ml/Acre",
+          "water": "200 Litres"
+        }
+      ],
+      "brochurePath": ""
+    },
+    {
+      "name": "CELLTUS",
+      "slug": "celltus",
+      "category": "Insecticides",
+      "activeIngredient": "Diafenthiuron 50% WP",
+      "description": "**CELLTUS** is a broad-spectrum insecticide and miticide formulated with **Diafenthiuron 50% WP**. Its wettable powder formulation helps manage difficult-to-control sucking pests and mites in vegetable, field and horticultural crops.\n\n### Key Features & Benefits\n\n- Broad-spectrum insecticidal and miticidal activity.\n- Helps control sucking pests and mites.\n- Provides contact, stomach, translaminar and vapour action.\n- Translaminar movement helps control pests beneath leaf surfaces.\n- Vapour action helps reach pests hidden within dense crop canopies.\n- Disrupts energy production in susceptible pests.\n- Helps protect crop health, quality and productivity.\n\n### Target Pests\n\n- Whiteflies\n- Aphids\n- Thrips\n- Jassids\n- Red Spider Mites\n- Other Mites\n- Diamondback Moth (DBM)\n- Capsule Borer\n\n### Recommended Crops\n\n**Vegetable Crops:** Cabbage, Cauliflower, Chilli, Brinjal, Okra, Tomato and Watermelon.\n\n**Field and Horticultural Crops:** Cotton, Cardamom and Citrus.\n\n### Chemical Class\n\nThiourea Derivative (Mitochondrial ATP Synthase Inhibitor).\n\n### Method of Application\n\nFoliar Spray\n\n### Directions for Use\n\nFollow the approved crop-specific label instructions for dosage, water requirements, application timing, safety precautions and pre-harvest intervals.",
+      "modeOfAction": "CELLTUS acts as a pro-insecticide that converts into its biologically active form. It inhibits mitochondrial ATP synthase, disrupting cellular energy production in susceptible pests and causing paralysis followed by death. Its contact, stomach, translaminar and vapour action helps reach pests present on leaf surfaces, beneath leaves and within dense crop canopies.",
+      "imagePath": "products/5.png",
+      "packSizes": [],
+      "dosageTable": [
+        {
+          "crop": "Cabbage, Cauliflower, Chilli, Brinjal, Okra, Tomato, Watermelon, Cotton, Cardamom, Citrus",
+          "pest": "Whiteflies, Aphids, Thrips, Jassids, Red Spider Mites, Other Mites, Diamondback Moth (DBM), Capsule Borer",
+          "dosage": "As per crop-specific label recommendation",
+          "water": "150-200 Litres or as per crop-specific label"
+        }
+      ],
+      "brochurePath": ""
+    },
+    {
+      "name": "ZEPRIN PLUS",
+      "slug": "zeprin-plus",
+      "category": "Herbicide",
+      "activeIngredient": "Pretilachlor 37% EW",
+      "description": "**ZEPRIN PLUS** is a selective, pre-emergence herbicide formulated with **Pretilachlor 37% EW** for weed management in transplanted paddy fields. It helps control annual grasses, sedges and broadleaf weeds during their early germination stages. Its water-based Emulsion in Water (EW) formulation supports uniform distribution across standing water.\n\n### Key Features & Benefits\n\n- Provides early-stage weed control.\n- Helps control weeds during germination.\n- Offers residual weed management during critical crop establishment stages.\n- Supports uniform distribution across standing water.\n- Helps reduce competition for nutrients, water and sunlight.\n- Controls multiple categories of weeds.\n- Supports healthy paddy establishment and productivity.\n\n### Target Weeds\n\n- Barnyard Grass\n- Annual Grasses\n- Sedges\n- Broadleaf Weeds\n\n### Recommended Crops\n\nTransplanted Paddy (Rice).\n\n### Formulation Type\n\nEmulsion in Water (EW).\n\n### Method of Application\n\nPre-emergence Application.\n\n### Directions for Use\n\nFollow the approved product label for application timing after transplanting, standing water requirements, dosage and water retention instructions.",
+      "modeOfAction": "ZEPRIN PLUS acts as a selective pre-emergence herbicide that inhibits the synthesis of very-long-chain fatty acids in susceptible germinating weeds. This disrupts cell development and restricts root and shoot growth, preventing successful weed establishment.",
+      "imagePath": "products/6.png",
+      "packSizes": [],
+      "dosageTable": [
+        {
+          "crop": "Transplanted Paddy (Rice)",
+          "pest": "Barnyard Grass, Annual Grasses, Sedges and Broadleaf Weeds",
+          "dosage": "500-600 ml/Acre",
+          "water": "150-200 Litres"
+        }
+      ],
+      "brochurePath": ""
+    },
+    {
+      "name": "ZONILL PLUS",
+      "slug": "zonill-plus",
+      "category": "Herbicide",
+      "activeIngredient": "Paraquat Dichloride 24% SL",
+      "description": "**ZONILL PLUS** is a fast-acting, non-selective contact herbicide formulated with **Paraquat Dichloride 24% SL**. It is designed for post-emergence management of actively growing grasses and broadleaf weeds by damaging exposed green plant tissues.\n\n### Key Features & Benefits\n\n- Fast-acting contact herbicide.\n- Helps control emerged grasses and broadleaf weeds.\n- Acts directly on exposed green plant tissues.\n- Soluble liquid formulation.\n- Provides rapid visible effects on susceptible weeds.\n- Strongly binds to soil particles, reducing herbicidal activity in soil.\n\n### Target Weeds\n\n- Broadleaf Weeds\n- Grassy Weeds\n- Actively Growing Green Weeds\n\n### Crops Listed in Product Information\n\nCotton, Tea, Sugarcane, Wheat, Rice, Grapes and Potato.\n\n### Formulation Type\n\nSoluble Liquid (SL).\n\n### Method of Application\n\nPost-emergence Directed Foliar Spray.\n\n### Important Safety & Handling\n\n- Paraquat is highly toxic and potentially fatal if swallowed.\n- Avoid direct contact with desirable crops and green plant tissues.\n- Prevent spray drift and accidental exposure.\n- Use all protective equipment specified on the approved product label.\n- Keep away from children, animals, food and drinking water.\n- Follow all applicable regulatory restrictions and approved label instructions.",
+      "modeOfAction": "ZONILL PLUS acts as a non-selective contact herbicide by diverting electrons from Photosystem I, resulting in the formation of reactive oxygen species that damage plant cell membranes. This causes rapid desiccation of exposed green plant tissues. It has limited movement within plants and strongly binds to soil particles.",
+      "imagePath": "products/7.png",
+      "packSizes": [],
+      "dosageTable": [
+        {
+          "crop": "Cotton, Tea, Sugarcane, Wheat, Rice, Grapes, Potato",
+          "pest": "Broadleaf Weeds and Grassy Weeds",
+          "dosage": "500 ml/Acre",
+          "water": "As per approved label recommendation"
+        }
+      ],
+      "brochurePath": ""
+    },
+    {
+      "name": "PRAZIN",
+      "slug": "prazin",
+      "category": "Herbicide",
+      "activeIngredient": "Pendimethalin 30% EC",
+      "description": "**PRAZIN** is a selective pre-emergence herbicide formulated with **Pendimethalin 30% EC**. It helps control narrow-leaved and broadleaf weeds by inhibiting root and shoot development during germination. It forms a treated layer near the soil surface that restricts the establishment of susceptible weeds.\n\n### Key Features & Benefits\n\n- Selective pre-emergence weed control.\n- Helps control both narrow-leaved and broadleaf weeds.\n- Inhibits root and shoot development in susceptible weeds.\n- Provides residual weed management.\n- Helps reduce early-stage crop and weed competition.\n- Supports effective crop establishment.\n- Helps protect crop productivity.\n\n### Target Weeds\n\n- Narrow-leaved Weeds\n- Broadleaf Weeds\n- Annual Grassy Weeds\n\n### Recommended Crops\n\nCotton, Soybean, Wheat, Paddy, Black Gram and Green Gram.\n\n### Formulation Type\n\nEmulsifiable Concentrate (EC).\n\n### Method of Application\n\nPre-emergence Soil Application.\n\n### Application Timing\n\nApply before weed emergence according to the approved crop-specific label instructions.\n\n### Soil Conditions\n\nAdequate soil moisture and well-prepared soil support effective formation of the treated soil layer.",
+      "modeOfAction": "PRAZIN is absorbed by the developing roots and shoots of germinating weeds. It inhibits microtubule assembly, disrupting cell division and cell elongation. This restricts root and shoot development, causing susceptible weeds to die during germination or shortly after emergence.",
+      "imagePath": "products/8.png",
+      "packSizes": [],
+      "dosageTable": [
+        {
+          "crop": "Cotton, Soybean, Wheat, Paddy, Black Gram, Green Gram",
+          "pest": "Narrow-leaved Weeds, Broadleaf Weeds and Annual Grassy Weeds",
+          "dosage": "1-1.5 Litres/Acre",
+          "water": "200 Litres"
+        }
+      ],
+      "brochurePath": ""
+    },
+    {
+      "name": "ERISINE DRY",
+      "slug": "erisine-dry",
+      "category": "Herbicide",
+      "activeIngredient": "Ammonium Salt of Glyphosate 71% SG",
+      "description": "**ERISINE DRY** is a concentrated, non-selective, post-emergence systemic herbicide formulated with **Ammonium Salt of Glyphosate 71% SG**. It helps manage annual and perennial weeds by moving through the plant from treated foliage to growing points, roots and rhizomes.\n\n### Key Features & Benefits\n\n- Broad-spectrum systemic weed control.\n- Helps manage annual and perennial weeds.\n- Translocates from foliage to roots and rhizomes.\n- Helps control established and actively growing weeds.\n- Concentrated soluble granule formulation.\n- Helps manage grassy weeds, broadleaf weeds and sedges.\n- Supports effective weed management in approved application areas.\n\n### Target Weeds\n\n**Grassy Weeds**\n\n- Cynodon dactylon (Doob Grass)\n- Johnson Grass\n\n**Broadleaf Weeds**\n\n- Parthenium\n- Ageratum conyzoides\n- Bindweed\n\n**Sedges**\n\n- Nut Sedge (Motha)\n\n### Application Areas Listed in Product Information\n\n- Pre-sowing Field Preparation\n- Tea Plantations\n- Orchards\n- Non-crop Areas\n\n### Formulation Type\n\nSoluble Granules (SG).\n\n### Method of Application\n\nPost-emergence Foliar Spray.\n\n### Directions for Use\n\nFollow the approved product label and applicable regulatory restrictions. Avoid spray drift and contact with desirable crops, foliage and other non-target vegetation.",
+      "modeOfAction": "ERISINE DRY is absorbed through green foliage and translocated throughout the plant, including growing points, roots and rhizomes. It inhibits the EPSP synthase enzyme in the shikimate pathway, preventing the synthesis of essential aromatic amino acids. This disrupts plant metabolism and progressively causes the death of susceptible weeds.",
+      "imagePath": "products/9.png",
+      "packSizes": [],
+      "dosageTable": [
+        {
+          "crop": "Tea Plantations, Orchards, Pre-sowing Fields and Non-crop Areas",
+          "pest": "Doob Grass, Johnson Grass, Parthenium, Ageratum conyzoides, Bindweed and Nut Sedge",
+          "dosage": "1000-1200 gm/Acre",
+          "water": "As per approved label recommendation"
+        }
+      ],
+      "brochurePath": ""
+    },
+    {
+      "name": "ZEBRIO TOP",
+      "slug": "zebrio-top",
+      "category": "Fungicide",
+      "activeIngredient": "Azoxystrobin 18.2% + Difenoconazole 11.4% SC",
+      "description": "**ZEBRIO TOP** is a broad-spectrum, dual-action fungicide formulated with **Azoxystrobin 18.2% + Difenoconazole 11.4% SC**. It provides preventive and curative activity against a wide range of fungal diseases, helping protect crop health, quality and productivity.\n\n### Key Features & Benefits\n\n- Broad-spectrum fungal disease control.\n- Combines two complementary fungicidal modes of action.\n- Provides preventive and curative activity.\n- Offers long-lasting disease management.\n- Helps restrict fungal growth and spore germination.\n- Supports healthy crop development.\n- Helps maintain crop quality and yield potential.\n\n### Target Diseases\n\n- Yellow Rust\n- Powdery Mildew\n- Late Blight\n- Sheath Blight\n- Downy Mildew\n- Leaf Spots\n- Grey Mildew\n- Red Rot\n\n### Recommended Crops\n\nRice, Cotton, Wheat, Corn, Tomato, Hot Pepper, Sugarcane, Turmeric and Onion.\n\n### Formulation Type\n\nSuspension Concentrate (SC).\n\n### Method of Application\n\nFoliar Spray.\n\n### Directions for Use\n\nFollow the approved product label for crop-specific dosage, water requirements, application intervals and pre-harvest precautions.",
+      "modeOfAction": "ZEBRIO TOP combines two fungicidal modes of action. Azoxystrobin inhibits mitochondrial respiration in susceptible fungi, disrupting energy production and preventing spore germination. Difenoconazole inhibits ergosterol biosynthesis, interfering with fungal cell membrane development and restricting fungal growth. Together, they provide complementary preventive and curative disease management.",
+      "imagePath": "products/10.png",
+      "packSizes": ["100ml", "250ml", "500ml", "1Ltr"],
+      "dosageTable": [
+        {
+          "crop": "Rice, Cotton, Wheat, Corn, Tomato, Hot Pepper, Sugarcane, Turmeric, Onion",
+          "pest": "Yellow Rust, Powdery Mildew, Late Blight, Sheath Blight, Downy Mildew, Leaf Spots, Grey Mildew, Red Rot",
+          "dosage": "200 ml/Acre",
+          "water": "As per approved label recommendation"
+        }
+      ],
+      "brochurePath": ""
+    },
+    {
+      "name": "CEFREX-3ST",
+      "slug": "cefrex-3st",
+      "category": "Seed Treatment",
+      "activeIngredient": "Azoxystrobin 2.5% + Thiophanate Methyl 11.25% + Thiamethoxam 25% FS",
+      "description": "**CEFREX-3ST** is a triple-action seed treatment formulation combining **Azoxystrobin 2.5% + Thiophanate Methyl 11.25% + Thiamethoxam 25% FS**. It combines two fungicides and one systemic insecticide to provide early-stage protection against seed-borne diseases, soil-borne pathogens and insect pests.\n\n### Key Features & Benefits\n\n- Triple-action seed treatment technology.\n- Combines fungicidal and insecticidal protection.\n- Helps manage seed-borne and soil-borne pathogens.\n- Protects young seedlings against susceptible early-stage insect pests.\n- Supports healthy seed germination.\n- Promotes stronger root development.\n- Helps establish a uniform crop stand.\n- Supports early-stage crop vigour and development.\n\n### Target Diseases & Pathogens\n\n- Fusarium\n- Rhizoctonia\n- Pythium\n- Seed-borne Diseases\n- Soil-borne Diseases\n\n### Target Pests\n\n- Early-stage Sucking Pests\n- Termites\n- White Grubs\n\n### Crops Listed in Product Information\n\nSoybean, Cotton, Groundnut, Maize, Wheat, Rice, Pulses, Potato and Sugarcane.\n\n### Formulation Type\n\nFlowable Concentrate for Seed Treatment (FS).\n\n### Method of Application\n\nSeed Treatment.\n\n### Directions for Use\n\nFollow the approved product label for crop-specific seed treatment rates, application methods and handling precautions. Treated seeds must not be used for food, feed or oil extraction.",
+      "modeOfAction": "CEFREX-3ST combines three complementary active ingredients. Azoxystrobin inhibits fungal mitochondrial respiration and restricts spore germination. Thiophanate Methyl disrupts fungal cell division and inhibits fungal growth. Thiamethoxam acts on nicotinic acetylcholine receptors in susceptible insects, disrupting nervous system function and causing paralysis. Together, these active ingredients support early-stage protection against fungal diseases and insect pests.",
+      "imagePath": "products/11.png",
+      "packSizes": ["250ml", "500ml", "1Ltr"],
+      "dosageTable": [
+        {
+          "crop": "Potato, Sugarcane",
+          "pest": "As per approved crop-specific label",
+          "dosage": "400 ml/Acre",
+          "water": "As per approved label recommendation"
+        },
+        {
+          "crop": "Soybean, Cotton, Groundnut, Maize, Wheat, Rice, Pulses",
+          "pest": "Fusarium, Rhizoctonia, Pythium, Sucking Pests, Termites, White Grubs",
+          "dosage": "As per approved seed treatment label",
+          "water": "As per approved label recommendation"
+        }
+      ],
+      "brochurePath": ""
+    },
+    {
+      "name": "ERRIDA",
+      "slug": "errida",
+      "category": "Fungicide",
+      "activeIngredient": "Validamycin 3% L",
+      "description": "**ERRIDA** is an antibiotic fungicide formulated with **Validamycin 3% L**, derived from the soil bacterium *Streptomyces hygroscopicus*. It is primarily used for the management of sheath blight caused by *Rhizoctonia solani* in paddy crops.\n\n### Key Features & Benefits\n\n- Provides targeted management of rice sheath blight.\n- Helps suppress the growth of susceptible fungal pathogens.\n- Restricts fungal hyphal development.\n- Helps reduce the spread of sheath blight.\n- Supports healthy paddy crop development.\n- Helps protect crop quality and yield potential.\n- Antibiotic-based fungicidal formulation.\n\n### Target Diseases\n\n- Sheath Blight (*Rhizoctonia solani*)\n- Susceptible Soil-borne Fungal Diseases\n\n### Recommended Crops\n\nPaddy (Rice).\n\n### Formulation Type\n\nLiquid Formulation (L).\n\n### Chemical Classification\n\nAntibiotic Fungicide.\n\n### Directions for Use\n\nFollow the approved product label for application method, dosage, water requirements, compatibility, safety precautions and pre-harvest intervals.",
+      "modeOfAction": "ERRIDA acts by inhibiting trehalase activity in susceptible fungal pathogens, disrupting carbohydrate metabolism and restricting fungal growth. It interferes with normal hyphal development, causing abnormal branching at the growing tips of fungal filaments. This helps suppress the development and spread of Rhizoctonia solani, the pathogen responsible for sheath blight in paddy.",
+      "imagePath": "products/12.png",
+      "packSizes": ["250ml", "500ml", "1Ltr"],
+      "dosageTable": [
+        {
+          "crop": "Paddy (Rice)",
+          "pest": "Sheath Blight (Rhizoctonia solani)",
+          "dosage": "400 ml/Acre",
+          "water": "As per approved label recommendation"
+        }
+      ],
+      "brochurePath": ""
+    }
+  ]
+}
