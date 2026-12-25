@@ -6,7 +6,7 @@ export default function TrustBar() {
     <section className={styles.trustBar}>
       <div className={`container ${styles.grid}`}>
         <div className={styles.isoBadge}>
-          <Award size={40} color="#1a6b2e" />
+          <Award size={40} color="#49a760" />
           <span>ISO 9001:2015<br/>Certified</span>
         </div>
         

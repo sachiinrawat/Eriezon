@@ -6,15 +6,15 @@ export default function Loading() {
       justifyContent: 'center',
       alignItems: 'center',
       height: '100vh',
-      backgroundColor: '#f6f7f8',
-      color: '#1a6b2e',
-      fontFamily: 'var(--font-heading)'
+      backgroundColor: '#eff2f5',
+      color: '#49a760',
+      fontFamily: 'var(--font-manrope), sans-serif'
     }}>
       <div style={{
         width: '50px',
         height: '50px',
-        border: '5px solid #e0e0e0',
-        borderTop: '5px solid #1a6b2e',
+        border: '5px solid #e7e7e7',
+        borderTop: '5px solid #49a760',
         borderRadius: '50%',
         animation: 'spin 1s linear infinite'
       }} />

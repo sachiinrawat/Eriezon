@@ -1,84 +1,177 @@
 @use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
 
 .headerWrapper {
   position: fixed;
-  top: 16px;
+  top: 0;
   left: 0;
   right: 0;
   z-index: 1000;
   display: flex;
   flex-direction: column;
   align-items: center;
-  pointer-events: none;
-  animation: navSlideDown 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  background: $bg-white;
+  box-shadow: 0 2px 12px rgba(31, 78, 61, 0.08);
+  transition: box-shadow 0.3s ease, background 0.3s ease;
 
-  @media (max-width: 767px) {
-    top: 10px;
+  /* Exact KarrasAgro brush-down bottom edge under navbar */
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -10px;
+    height: 18px;
+    background: url("/theme-shapes/brush-down.png") center bottom / 100% auto no-repeat;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.92;
   }
 }
 
-.pillContainer {
-  pointer-events: auto;
-  width: min(calc(100% - 32px), 1040px);
-  height: 56px;
-  padding: 0 10px 0 16px;
+/* ── KarrasAgro-style Forest Green Top Utility Bar + Harvest Gold Tab ── */
+.topBar {
+  display: none;
+
+  @media (min-width: 1024px) {
+    display: block;
+    width: 100%;
+    background: $green-dark;
+    color: rgba(255, 255, 255, 0.92);
+    max-height: 44px;
+    overflow: hidden;
+    transition: max-height 0.3s ease, opacity 0.25s ease;
+  }
+}
+
+.scrolled .topBar {
+  max-height: 0;
+  opacity: 0;
+}
+
+.topBarInner {
+  width: 100%;
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 $section-pad-desktop;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-radius: 9999px;
-  background: rgba(26, 42, 22, 0.72);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    0 12px 32px -6px rgba(0, 0, 0, 0.45),
-    inset 0 1px 1px rgba(255, 255, 255, 0.15);
-  transition:
-    background 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
 
-  @media (max-width: 767px) {
-    width: calc(100% - 24px);
-    height: 52px;
-    padding: 0 8px 0 12px;
+.topBarLeft {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 9px 0;
+}
+
+.topBarBrand {
+  font-weight: 700;
+  color: $bg-white;
+  padding-right: 22px;
+  border-right: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.topBarItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  svg {
+    color: $green-accent;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    color: $green-accent;
   }
 }
 
-// When scrolled down, deeper contrast glass
+.topBarGoldTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: $green-accent;
+  color: $text-primary;
+  font-weight: 700;
+  padding: 9px 20px;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease;
+
+  &:hover {
+    background: $green-primary;
+    color: $bg-white;
+  }
+}
+
+.scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 8px 28px rgba(31, 78, 61, 0.14);
+}
+
+.pillContainer {
+  width: 100%;
+  max-width: $max-width;
+  height: 92px;
+  padding: 0 $section-pad-mobile;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  @media (min-width: 1024px) {
+    padding: 0 $section-pad-desktop;
+  }
+
+  @media (max-width: 767px) {
+    height: 68px;
+  }
+}
+
 .scrolled .pillContainer {
-  background: rgba(16, 28, 14, 0.92);
-  border-color: rgba(255, 255, 255, 0.22);
-  box-shadow:
-    0 16px 40px -8px rgba(0, 0, 0, 0.6),
-    inset 0 1px 1px rgba(255, 255, 255, 0.18);
+  height: 78px;
+
+  @media (max-width: 767px) {
+    height: 64px;
+  }
 }
 
 .logoBadge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #ffffff;
-  padding: 4px 10px;
-  border-radius: 9999px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   text-decoration: none;
   flex-shrink: 0;
+  padding: 4px 0;
+  transition: opacity 0.25s ease;
 
   &:hover {
-    transform: scale(1.03);
+    opacity: 0.9;
   }
 }
 
 .logoImg {
-  height: 22px;
+  height: 46px;
   width: auto;
   object-fit: contain;
+  transition: height 0.25s ease;
 
   @media (max-width: 767px) {
-    height: 20px;
+    height: 34px;
+  }
+}
+
+.scrolled .logoImg {
+  height: 38px;
+
+  @media (max-width: 767px) {
+    height: 30px;
   }
 }
 
@@ -88,32 +181,49 @@
   @media (min-width: 1024px) {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 30px;
   }
 }
 
 .navLink {
+  position: relative;
   font-family: $font-heading;
-  font-weight: 500;
-  font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.84);
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: $text-primary;
   text-decoration: none;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px 4px;
-  transition:
-    color 0.2s ease,
-    opacity 0.2s ease;
+  gap: 5px;
+  padding: 10px 0;
+  transition: color 0.25s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 0;
+    height: 2px;
+    background: $green-primary;
+    transition: width 0.25s ease;
+  }
 
   &:hover {
-    color: #ffffff;
+    color: $green-primary;
+
+    &::after {
+      width: 100%;
+    }
   }
 }
 
 .activeLink {
-  color: #ffffff;
-  font-weight: 600;
+  color: $green-primary;
+
+  &::after {
+    width: 100%;
+  }
 }
 
 /* ── Dropdown Menu ── */
@@ -125,7 +235,7 @@
 }
 
 .chevron {
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s ease;
   opacity: 0.7;
 }
 
@@ -135,64 +245,65 @@
 
 .dropdownMenu {
   position: absolute;
-  top: calc(100% + 14px);
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(18, 32, 16, 0.94);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 16px;
-  padding: 8px;
-  min-width: 200px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  top: calc(100% + 12px);
+  left: 0;
+  background: $bg-white;
+  border: 1px solid $border-color;
+  border-top: 3px solid $green-primary;
+  border-radius: 0 0 $radius-card $radius-card;
+  padding: 8px 0;
+  min-width: 220px;
+  box-shadow: 0 12px 32px rgba(31, 78, 61, 0.14);
   display: flex;
   flex-direction: column;
-  gap: 2px;
   z-index: 1001;
-  animation: dropdownFade 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: dropdownFade 0.22s ease forwards;
 
   &::before {
     content: "";
     position: absolute;
-    top: -14px;
+    top: -15px;
     left: 0;
     width: 100%;
-    height: 14px;
+    height: 15px;
   }
 }
 
 @keyframes dropdownFade {
   from {
     opacity: 0;
-    transform: translateX(-50%) translateY(8px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateX(-50%) translateY(0);
+    transform: translateY(0);
   }
 }
 
 .dropdownItem {
   display: block;
-  padding: 8px 14px;
+  padding: 10px 20px;
   font-family: $font-heading;
-  font-size: 0.84rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: $text-primary;
   text-decoration: none;
-  border-radius: 10px;
-  transition: all 0.2s ease;
+  border-bottom: 1px solid #f2f4f6;
+  transition: all 0.22s ease;
   white-space: nowrap;
 
+  &:last-child {
+    border-bottom: none;
+  }
+
   &:hover {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.1);
-    padding-left: 18px;
+    color: $green-primary;
+    background: $green-light;
+    padding-left: 26px;
   }
 }
 
-/* ── Right CTA Button ── */
+/* ── Right CTA Button (KarrasAgro Harvest Gold → Agro Green sweep) ── */
 .ctaWrapper {
   display: none;
 
@@ -203,30 +314,17 @@
 }
 
 .pillCtaBtn {
+  @include sweep-button($green-accent, $text-primary, $green-primary, $bg-white);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #ffffff;
-  color: #0d210e;
-  font-family: $font-heading;
-  font-size: 0.84rem;
-  font-weight: 700;
-  padding: 8px 18px;
-  border-radius: 9999px;
+  font-size: 0.86rem;
+  padding: 11px 22px;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-  transition:
-    background 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover {
-    background: #d4f938;
-    color: #0b1a0c;
     transform: translateY(-1px);
-    box-shadow: 0 8px 20px -2px rgba(212, 249, 56, 0.5);
   }
 }
 
@@ -235,20 +333,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: transparent;
-  border: none;
-  color: #ffffff;
-  padding: 6px;
+  background: $bg-grey;
+  border: 1px solid $border-color;
+  color: $green-dark;
+  padding: 8px;
   cursor: pointer;
-  border-radius: 50%;
-  transition: background 0.2s ease, transform 0.2s ease;
+  border-radius: $radius-btn;
+  transition: background 0.2s ease, color 0.2s ease;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.12);
-  }
-
-  &:active {
-    transform: scale(0.92);
+    background: $green-primary;
+    color: $bg-white;
+    border-color: $green-primary;
   }
 
   @media (min-width: 1024px) {
@@ -256,19 +352,14 @@
   }
 }
 
-/* ── Mobile Drawer (Frosted Glass Island) ── */
+/* ── Mobile Drawer ── */
 .mobileDrawer {
-  pointer-events: auto;
-  width: min(calc(100% - 24px), 480px);
-  margin-top: 8px;
-  border-radius: 24px;
-  background: rgba(18, 32, 17, 0.95);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  padding: 18px 16px;
-  box-shadow: 0 20px 48px -10px rgba(0, 0, 0, 0.65);
-  animation: mobileSlideDown 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  width: 100%;
+  background: $bg-white;
+  border-top: 1px solid $border-color;
+  padding: 16px $section-pad-mobile 24px;
+  box-shadow: 0 18px 40px rgba(31, 78, 61, 0.14);
+  animation: mobileSlideDown 0.25s ease forwards;
 
   @media (min-width: 1024px) {
     display: none;
@@ -278,27 +369,28 @@
 .mobileNavList {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 4px;
 }
 
 .mobileNavLink {
   font-family: $font-heading;
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.9);
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: $text-primary;
   text-decoration: none;
-  padding: 8px 12px;
-  border-radius: 12px;
-  transition: all 0.2s ease;
+  padding: 10px 12px;
+  border-radius: $radius-btn;
+  transition: background 0.2s ease, color 0.2s ease;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
+    background: $green-light;
+    color: $green-primary;
   }
 }
 
 .activeMobileLink {
-  color: #d4f938;
+  color: $green-primary;
+  background: $green-light;
 }
 
 .mobileCategoryGroup {
@@ -309,67 +401,53 @@
 .mobileCategoryList {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   padding-left: 14px;
-  margin-top: 4px;
-  margin-bottom: 6px;
-  border-left: 2px solid rgba(212, 249, 56, 0.35);
+  margin: 4px 0 8px 12px;
+  border-left: 2px solid $green-primary;
 }
 
 .mobileCategorySubLink {
-  font-size: 0.84rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: $text-secondary;
   text-decoration: none;
-  padding: 4px 8px;
-  border-radius: 8px;
-  transition: all 0.2s ease;
+  padding: 6px 10px;
+  border-radius: $radius-btn;
+  transition: background 0.2s ease, color 0.2s ease;
 
   &:hover {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.08);
+    color: $green-primary;
+    background: $bg-grey;
   }
 }
 
 .mobileCtaBtn {
-  background: #d4f938;
-  color: #0b1a0c;
-  padding: 12px 20px;
-  border-radius: 9999px;
+  background: $green-accent;
+  color: $text-primary;
+  padding: 13px 20px;
+  border-radius: $radius-btn;
   text-align: center;
   font-family: $font-heading;
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   text-decoration: none;
-  margin-top: 8px;
-  box-shadow: 0 4px 16px rgba(212, 249, 56, 0.4);
-  transition: all 0.2s ease;
+  margin-top: 12px;
+  transition: background 0.25s ease, color 0.25s ease;
 
   &:hover {
-    background: #e0ff48;
-    transform: translateY(-1px);
-  }
-}
-
-/* ── Keyframes for Buttery Smooth Animations ── */
-@keyframes navSlideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    background: $green-primary;
+    color: $bg-white;
   }
 }
 
 @keyframes mobileSlideDown {
   from {
     opacity: 0;
-    transform: translateY(-12px) scale(0.97);
+    transform: translateY(-8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }

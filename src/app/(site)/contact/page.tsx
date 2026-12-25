@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { MapPin, Phone, Mail, Clock, Globe } from "lucide-react";
 import ContactForm from "@/components/forms/ContactForm";
 import PageHero from "@/components/common/PageHero";
+import { SITE_INFO } from "@/lib/constants";
 import styles from "./page.module.scss";
 
 export const metadata: Metadata = {
@@ -28,8 +29,8 @@ export default function ContactPage() {
                 <div className={styles.details}>
                   <h3>Corporate Office (Marketed by)</h3>
                   <p>
-                    <strong>Eriezon Crop Science India Pvt. Ltd.</strong><br />
-                    Sr. No. 153/17, Opposite Tip Top Hotel, Expressway, Gaurav Icon Tower, Pune, Maharashtra - 411057
+                    <strong>{SITE_INFO.name}</strong><br />
+                    {SITE_INFO.corporateAddress}
                   </p>
                 </div>
               </div>
@@ -38,7 +39,7 @@ export default function ContactPage() {
                 <MapPin className={styles.icon} size={32} />
                 <div className={styles.details}>
                   <h3>Registered Office</h3>
-                  <p>C-167, Alpha-1, Greater Noida (G.B. Nagar) U.P. India - 201310</p>
+                  <p>{SITE_INFO.registeredAddress}</p>
                 </div>
               </div>
 
@@ -47,7 +48,7 @@ export default function ContactPage() {
                 <div className={styles.details}>
                   <h3>Toll Free Number</h3>
                   <p>
-                    <a href="tel:18005691901">1800 569 1901</a>
+                    <a href={SITE_INFO.tollFreeHref}>{SITE_INFO.tollFree}</a>
                   </p>
                 </div>
               </div>
@@ -57,7 +58,7 @@ export default function ContactPage() {
                 <div className={styles.details}>
                   <h3>Email</h3>
                   <p>
-                    <a href="mailto:customercare@eriezon.com">customercare@eriezon.com</a>
+                    <a href={`mailto:${SITE_INFO.email}`}>{SITE_INFO.email}</a>
                   </p>
                 </div>
               </div>
@@ -67,8 +68,8 @@ export default function ContactPage() {
                 <div className={styles.details}>
                   <h3>Website</h3>
                   <p>
-                    <a href="https://www.eriezon.in" target="_blank" rel="noopener noreferrer">
-                      www.eriezon.in
+                    <a href={SITE_INFO.url} target="_blank" rel="noopener noreferrer">
+                      {SITE_INFO.displayUrl}
                     </a>
                   </p>
                 </div>
@@ -95,7 +96,10 @@ export default function ContactPage() {
           </div>
 
           <div>
-            <h2 style={{ marginBottom: "20px" }}>Send us a Message</h2>
+            <span style={{ fontFamily: "var(--font-handlee), cursive", color: "#49a760", fontSize: "1.3rem", textTransform: "uppercase", display: "inline-block", marginBottom: "6px" }}>
+              Have Questions?
+            </span>
+            <h2 style={{ marginBottom: "24px", fontSize: "2.1rem", fontWeight: 800 }}>Send us a Message</h2>
             <ContactForm />
           </div>
 

@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   description: "Crop protection products built for precision and performance. Explore our range of ISO certified herbicides, insecticides, and fungicides.",
 };
 
+export const revalidate = 60;
+
 async function getProducts(): Promise<Product[]> {
   return await client.fetch(allProductsQuery).catch(() => []);
 }

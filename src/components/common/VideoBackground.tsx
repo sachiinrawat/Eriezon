@@ -15,6 +15,7 @@ export default function VideoBackground({ videoUrl, overlayOpacity }: VideoBackg
         muted
         loop
         playsInline
+        preload="metadata"
         src={videoUrl}
       >
         Your browser does not support the video tag.

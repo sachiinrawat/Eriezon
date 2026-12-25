@@ -18,8 +18,11 @@
 .intro {
   background: $bg-grey;
   border-bottom: 1px solid $border-color;
-  padding: 40px 0 36px;
+  padding-top: 40px;
+  padding-bottom: 36px;
   text-align: center;
+  border-radius: $radius-card;
+  margin-top: 24px;
 
   h2 {
     font-size: 1.7rem;
@@ -40,7 +43,8 @@
 
 /* ── Crop list ── */
 .cropList {
-  padding: 40px 0 56px;
+  padding-top: 36px;
+  padding-bottom: 64px;
 
   & > * {
     border: 1px solid $border-color;
@@ -140,10 +144,11 @@
 }
 
 .scientificName {
-  font-size: 0.82rem;
-  font-style: italic;
+  font-family: $font-secondary;
+  font-size: 1.05rem;
+  font-style: normal;
   color: $green-primary;
-  font-weight: 600;
+  font-weight: 400;
   margin-bottom: 16px;
   letter-spacing: 0.01em;
 }

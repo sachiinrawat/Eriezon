@@ -1,7 +1,13 @@
 @use "../../../../styles/variables" as *;
 
 .pageContainer {
-  padding: 40px 0 80px;
+  padding-top: 168px;
+  padding-bottom: 88px;
+
+  @media (max-width: 1023px) {
+    padding-top: 102px;
+    padding-bottom: 64px;
+  }
 }
 
 .backLinkWrapper {
@@ -69,14 +75,14 @@
 .categoryBadge {
   display: inline-block;
   background-color: $green-accent;
-  color: $bg-white;
+  color: $text-primary;
   font-family: $font-heading;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 4px;
-  margin-bottom: 8px;
+  padding: 5px 12px;
+  border-radius: $radius-btn;
+  margin-bottom: 10px;
   letter-spacing: 0.05em;
 }
 
@@ -386,7 +392,7 @@
 
 /* ── Right Column Sidebar Cards ── */
 .downloadCard {
-  background: linear-gradient(135deg, $green-dark 0%, #155023 100%);
+  background: linear-gradient(135deg, $green-dark 0%, #163a2d 100%);
   color: $bg-white;
   padding: 36px 30px;
   border-radius: 8px;
@@ -491,11 +497,12 @@
 
 .recSub {
   display: block;
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-family: $font-secondary;
+  font-size: 1.2rem;
+  font-weight: 400;
   color: $green-primary;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
   margin-bottom: 6px;
 }
 

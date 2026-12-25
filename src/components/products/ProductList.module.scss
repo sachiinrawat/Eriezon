@@ -1,20 +1,20 @@
 @use "../../styles/variables" as *;
 
 .wrapper {
-  background-color: #fafbfa;
+  background-color: $bg-grey;
   min-height: 100vh;
-  padding-top: 100px; // Clearance for floating pill navbar
-  padding-bottom: 90px;
+  padding-top: 168px;
+  padding-bottom: 96px;
 
-  @media (max-width: 767px) {
-    padding-top: 80px;
-    padding-bottom: 60px;
+  @media (max-width: 1023px) {
+    padding-top: 96px;
+    padding-bottom: 64px;
   }
 }
 
 .headerContainer {
   text-align: center;
-  padding: 30px 20px 36px;
+  padding: 28px 20px 36px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -22,43 +22,43 @@
 
 .badge {
   display: inline-block;
-  background: #112213;
-  color: #ffffff;
-  font-family: $font-heading;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  color: $green-primary;
+  font-family: $font-secondary;
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-  padding: 4px 14px;
-  border-radius: 9999px;
-  margin-bottom: 16px;
+  margin-bottom: 6px;
 }
 
 .mainTitle {
   font-family: $font-heading;
-  font-size: clamp(2.4rem, 4.6vw, 3.8rem);
-  font-weight: 700;
-  color: #122814;
+  font-size: clamp(2.2rem, 4.2vw, 3.3rem);
+  font-weight: 800;
+  color: $text-primary;
   margin: 0 0 12px;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  line-height: 1.15;
 }
 
 .subtitle {
-  font-size: 1.05rem;
-  color: #556c57;
+  font-size: 1.02rem;
+  color: $text-secondary;
   max-width: 620px;
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.65;
 }
 
 .container {
-  margin-top: 16px;
+  margin-top: 12px;
 }
 
-/* ── Category Filter Section (matching Image 2) ── */
 .categorySection {
   margin-bottom: 36px;
+  background: $bg-white;
+  padding: 22px 24px;
+  border-radius: $radius-card;
+  border: 1px solid $border-color;
+  box-shadow: $shadow-card;
 }
 
 .categoryHeader {
@@ -66,22 +66,22 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   flex-wrap: wrap;
 }
 
 .categoryLabel {
   font-family: $font-heading;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #122814;
+  font-size: 1rem;
+  font-weight: 800;
+  color: $text-primary;
 }
 
 .categoryList {
   display: flex;
   gap: 10px;
   overflow-x: auto;
-  padding-bottom: 8px;
+  padding-bottom: 4px;
   -webkit-overflow-scrolling: touch;
   flex-wrap: nowrap;
 
@@ -98,58 +98,56 @@
 }
 
 .categoryBtn {
-  padding: 8px 20px;
-  border-radius: 9999px;
-  border: 1px solid #d4ded5;
+  padding: 9px 18px;
+  border-radius: $radius-btn;
+  border: 1px solid $border-color;
   font-family: $font-heading;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.86rem;
   cursor: pointer;
-  background-color: #ffffff;
-  color: #3b503d;
+  background-color: $bg-grey;
+  color: $text-primary;
   white-space: nowrap;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.25s ease;
 
   &:hover {
-    background-color: #f0f4f0;
-    color: #122814;
-    border-color: #bccabb;
+    background-color: $green-light;
+    color: $green-primary;
+    border-color: rgba($green-primary, 0.35);
   }
 
   &.active {
-    background-color: #d4f938;
-    color: #0b1a0c;
-    border-color: #d4f938;
-    font-weight: 700;
-    box-shadow: 0 4px 14px rgba(212, 249, 56, 0.35);
+    background-color: $green-primary;
+    color: $bg-white;
+    border-color: $green-primary;
   }
 }
 
 .searchWrapper {
   position: relative;
   width: 100%;
-  max-width: 300px;
+  max-width: 310px;
 
   @media (max-width: 767px) {
     max-width: 100%;
-    margin-top: 6px;
   }
 
   input {
     width: 100%;
-    padding: 8px 14px 8px 36px;
-    border-radius: 9999px;
-    border: 1px solid #d5ded6;
-    font-size: 0.85rem;
+    padding: 10px 14px 10px 38px;
+    border-radius: $radius-btn;
+    border: 1px solid $border-color;
+    font-size: 0.9rem;
     font-family: $font-body;
-    color: #122814;
-    background-color: #ffffff;
-    transition: all 0.2s ease;
+    color: $text-primary;
+    background-color: $bg-grey;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
 
     &:focus {
       outline: none;
+      background-color: $bg-white;
       border-color: $green-primary;
-      box-shadow: 0 0 0 3px rgba($green-primary, 0.1);
+      box-shadow: 0 0 0 3px rgba($green-primary, 0.12);
     }
   }
 
@@ -158,12 +156,11 @@
     left: 12px;
     top: 50%;
     transform: translateY(-50%);
-    color: #728773;
+    color: $text-secondary;
     pointer-events: none;
   }
 }
 
-/* ── 3-Column Grid matching Image 2 ── */
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -183,19 +180,19 @@
 .noResults {
   text-align: center;
   padding: 80px 20px;
-  background-color: #ffffff;
-  border-radius: 20px;
-  border: 1px dashed #d5ded6;
+  background-color: $bg-white;
+  border-radius: $radius-card;
+  border: 1px dashed $border-color;
 
   h3 {
     font-family: $font-heading;
     font-size: 1.3rem;
-    color: #122814;
+    color: $text-primary;
     margin-bottom: 8px;
   }
 
   p {
-    color: #617763;
+    color: $text-secondary;
     font-size: 0.95rem;
   }
 }

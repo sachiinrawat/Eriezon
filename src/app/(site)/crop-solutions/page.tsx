@@ -2,10 +2,11 @@ import { Metadata } from "next";
 import { client } from "@/sanity/lib/client";
 import { allCropsQuery } from "@/sanity/lib/queries";
 import PageHero from "@/components/common/PageHero";
-import { FALLBACK_CROPS } from "@/lib/cropData";
-import { urlFor } from "@/sanity/lib/image";
+import { FALLBACK_CROPS, getCropImageUrl } from "@/lib/cropData";
 import { Crop } from "@/lib/types";
 import CropSolutionsClient from "@/components/crop-solutions/CropSolutionsClient";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Crop Solutions | Eriezon Crop Science India",
@@ -22,17 +23,9 @@ async function getCrops(): Promise<Crop[]> {
   }
 }
 
-function getCropImageUrl(crop: Crop): string {
-  if (crop.cropImage?.asset) {
-    return urlFor(crop.cropImage).width(800).height(560).url();
-  }
-  if (typeof crop.cropImage === "string") return crop.cropImage;
-  return "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=800&auto=format&fit=crop";
-}
-
 export default async function CropSolutionsPage() {
   const crops = await getCrops();
-  const imageUrls = crops.map(getCropImageUrl);
+  const imageUrls = crops.map((crop) => getCropImageUrl(crop, 800, 560));
 
   return (
     <>

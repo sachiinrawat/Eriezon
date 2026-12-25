@@ -3,7 +3,7 @@ import styles from "./CategoryGrid.module.scss";
 
 const categories = [
   {
-    id: "herbicides",
+    id: "herbicide",
     name: "Herbicides",
     desc: "Effective weed control solutions for better crop yield.",
     bg: "/crops/wheat.jpg"
@@ -15,27 +15,27 @@ const categories = [
     bg: "/farm-lands.png"
   },
   {
-    id: "fungicides",
+    id: "fungicide",
     name: "Fungicides",
     desc: "Prevent and cure fungal diseases in major crops.",
     bg: "/garden.png"
   },
   {
-    id: "pgr",
+    id: "plant-growth-regulator",
     name: "Plant Growth Regulators",
     desc: "Enhance crop growth, flowering, and overall yield.",
     bg: "/green-grass.avif"
   },
   {
-    id: "bio-pesticides",
-    name: "Bio-Pesticides",
-    desc: "Eco-friendly pest management solutions.",
+    id: "seed-treatment",
+    name: "Seed Treatment",
+    desc: "Early-stage seed protection for uniform germination and strong roots.",
     bg: "/crops/rice.jpg"
   },
   {
-    id: "micronutrients",
-    name: "Micronutrients",
-    desc: "Essential nutrients to correct soil deficiencies.",
+    id: "silicon-based-regulator",
+    name: "Silicon Based Regulators",
+    desc: "Super spreaders and boosters to maximize spray coverage and uptake.",
     bg: "/garden.png"
   },
 ];
@@ -43,8 +43,12 @@ const categories = [
 export default function CategoryGrid() {
   return (
     <section className={styles.section}>
-      <div className={`container`}>
-        <h2 className={styles.heading}>Our Product Categories</h2>
+      <div className="container">
+        <div className={styles.headingBlock}>
+          <span className={styles.subTitle}>Our Portfolio</span>
+          <h2 className={styles.heading}>Our Product Categories</h2>
+          <div className={styles.devider} aria-hidden="true" />
+        </div>
         <div className={styles.grid}>
           {categories.map((cat) => (
             <Link
@@ -52,10 +56,12 @@ export default function CategoryGrid() {
               key={cat.id}
               className={styles.card}
             >
-              <div
-                className={styles.bgImage}
-                style={{ backgroundImage: `url(${cat.bg})` }}
-              />
+              <div className={styles.thumbStage}>
+                <div
+                  className={styles.bgImage}
+                  style={{ backgroundImage: `url(${cat.bg})` }}
+                />
+              </div>
               <div className={styles.cardContent}>
                 <h3 className={styles.cardTitle}>{cat.name}</h3>
                 <p className={styles.cardDesc}>{cat.desc}</p>

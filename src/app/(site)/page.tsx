@@ -6,6 +6,8 @@ import { client } from "@/sanity/lib/client";
 import { allProductsQuery } from "@/sanity/lib/queries";
 import { Product } from "@/lib/types";
 
+export const revalidate = 60;
+
 async function getProducts(): Promise<Product[]> {
   try {
     return await client.fetch<Product[]>(allProductsQuery);

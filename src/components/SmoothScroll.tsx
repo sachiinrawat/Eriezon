@@ -18,7 +18,7 @@ function ScrollToTopOnRouteChange() {
     const rafId = window.requestAnimationFrame(() => {
       if (lenis) {
         lenis.resize();
-        lenis.scrollTo(0, { duration: 0.7, force: true });
+        lenis.scrollTo(0, { duration: 0.6, force: true });
       } else {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -32,7 +32,7 @@ function ScrollToTopOnRouteChange() {
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   return (
-    <ReactLenis root options={{ lerp: 0.1, duration: 1.5, smoothWheel: true }}>
+    <ReactLenis root options={{ lerp: 0.14, smoothWheel: true }}>
       <ScrollToTopOnRouteChange />
       {children}
     </ReactLenis>

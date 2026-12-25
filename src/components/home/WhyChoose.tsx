@@ -9,7 +9,9 @@ export default function WhyChoose() {
     <section className={styles.section}>
       <div className="container">
         <div className={styles.headingWrapper}>
+          <span className={styles.subTitle}>Why Eriezon</span>
           <h2>Why Choose Eriezon?</h2>
+          <div className={styles.devider} aria-hidden="true" />
         </div>
       </div>
 

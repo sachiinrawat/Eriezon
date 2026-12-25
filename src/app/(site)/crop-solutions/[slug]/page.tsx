@@ -4,12 +4,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { client } from "@/sanity/lib/client";
 import { cropBySlugQuery } from "@/sanity/lib/queries";
-import { urlFor } from "@/sanity/lib/image";
-import { FALLBACK_CROPS, CropCalendarStage } from "@/lib/cropData";
+import { FALLBACK_CROPS, CropCalendarStage, getCropImageUrl } from "@/lib/cropData";
 import { Crop, Product } from "@/lib/types";
 import ProductCard from "@/components/products/ProductCard";
 import styles from "./page.module.scss";
 import { Calendar, Bug, ShieldAlert, ArrowLeft, Download, Info } from "lucide-react";
+
+export const revalidate = 60;
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -51,16 +52,6 @@ export default async function CropDetailPage({ params }: Props) {
     notFound();
   }
 
-  function getCropImageUrl(data: Crop) {
-    if (data.cropImage?.asset) {
-      return urlFor(data.cropImage).width(1200).height(600).url();
-    }
-    if (typeof data.cropImage === "string") {
-      return data.cropImage;
-    }
-    return "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=1200&auto=format&fit=crop";
-  }
-
   // Get recommended products
   const recommendedProducts = cropData.recommendedProducts || [];
 
@@ -77,7 +68,7 @@ export default async function CropDetailPage({ params }: Props) {
       <div className={styles.heroSection}>
         <div className={styles.heroImageWrapper}>
           <Image 
-            src={getCropImageUrl(cropData)} 
+            src={getCropImageUrl(cropData, 1200, 600)} 
             alt={cropData.name}
             width={1200}
             height={600}

@@ -1,10 +1,11 @@
 @use "../../../../styles/variables" as *;
+@use "../../../../styles/mixins" as *;
 
 .grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 60px;
-  
+  gap: 56px;
+
   @media (min-width: 1024px) {
     grid-template-columns: 1fr 1fr;
   }
@@ -13,51 +14,58 @@
 .imageSection {
   // Must NOT have overflow:hidden — zoom panel uses position:fixed to escape
   border-radius: $radius-card;
-  
+
   @media (min-width: 1024px) {
     align-self: start;
     position: sticky;
-    top: 90px;
+    top: 98px;
   }
 }
 
 .categoryBadge {
   background-color: $green-light;
   color: $green-primary;
-  padding: 5px 15px;
-  border-radius: 20px;
+  border: 1px solid rgba($green-primary, 0.25);
+  padding: 5px 14px;
+  border-radius: $radius-btn;
+  font-family: $font-heading;
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   text-transform: uppercase;
-  margin-bottom: 20px;
+  letter-spacing: 0.04em;
+  margin-bottom: 18px;
   display: inline-block;
 }
 
 .title {
-  font-size: 3rem;
+  font-family: $font-heading;
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  font-weight: 800;
   color: $text-primary;
   margin-bottom: 10px;
 }
 
 .activeIngredient {
-  font-size: 1.2rem;
-  color: $text-secondary;
-  font-style: italic;
-  margin-bottom: 40px;
+  font-family: $font-secondary;
+  font-size: 1.35rem;
+  color: $green-primary;
+  font-weight: 400;
+  margin-bottom: 32px;
 }
 
 .detailsGroup {
   margin-bottom: 30px;
-  
+
   h3 {
-    font-size: 1.1rem;
-    color: $text-primary;
-    margin-bottom: 10px;
-    font-weight: 700;
+    font-family: $font-heading;
+    font-size: 1.15rem;
+    color: $green-dark;
+    margin-bottom: 12px;
+    font-weight: 800;
   }
-  
+
   p {
-    line-height: 1.6;
+    line-height: 1.75;
     color: $text-secondary;
   }
 }
@@ -70,25 +78,19 @@
 
 .tag {
   background-color: $bg-grey;
-  padding: 6px 12px;
-  border-radius: 4px;
+  border: 1px solid $border-color;
+  padding: 7px 14px;
+  border-radius: $radius-btn;
   font-size: 0.9rem;
+  font-weight: 700;
   color: $text-primary;
 }
 
 .downloadBtn {
+  @include sweep-button($green-primary, $bg-white, $green-accent, $text-primary);
   display: inline-block;
-  background-color: $green-primary;
-  color: $bg-white;
-  padding: 15px 30px;
-  border-radius: $radius-btn;
-  font-weight: 700;
+  padding: 14px 30px;
   margin-top: 20px;
-  transition: background-color 0.2s ease;
-  
-  &:hover {
-    background-color: $green-dark;
-  }
 }
 
 .dosageTable {
@@ -98,25 +100,28 @@
   box-shadow: $shadow-card;
   border-radius: $radius-card;
   overflow: hidden;
-  
+
   th {
-    background-color: $green-primary;
+    background-color: $green-dark;
     color: $bg-white;
     text-align: left;
-    padding: 15px 20px;
+    padding: 16px 20px;
     font-family: $font-heading;
+    font-weight: 700;
+    border-bottom: 3px solid $green-accent;
   }
-  
+
   td {
     padding: 15px 20px;
     border-bottom: 1px solid $border-color;
     background-color: $bg-white;
+    color: $text-secondary;
   }
-  
+
   tr:last-child td {
     border-bottom: none;
   }
-  
+
   tr:nth-child(even) td {
     background-color: $bg-grey;
   }

@@ -33,10 +33,10 @@ function parseMarkdown(text: string) {
       const parsedContent = parseInlineStyles(content);
       
       switch (level) {
-        case 1: return <h1 key={bIdx} style={{ fontSize: '1.6rem', margin: '24px 0 12px', color: '#0d3b1a', fontWeight: '800', fontFamily: 'var(--font-heading)' }}>{parsedContent}</h1>;
-        case 2: return <h2 key={bIdx} style={{ fontSize: '1.4rem', margin: '20px 0 10px', color: '#0d3b1a', fontWeight: '800', fontFamily: 'var(--font-heading)' }}>{parsedContent}</h2>;
-        case 3: return <h3 key={bIdx} style={{ fontSize: '1.15rem', margin: '16px 0 8px', color: '#0d3b1a', fontWeight: '800', fontFamily: 'var(--font-heading)' }}>{parsedContent}</h3>;
-        default: return <h4 key={bIdx} style={{ fontSize: '1.05rem', margin: '14px 0 6px', color: '#0d3b1a', fontWeight: '800', fontFamily: 'var(--font-heading)' }}>{parsedContent}</h4>;
+        case 1: return <h1 key={bIdx} style={{ fontSize: '1.6rem', margin: '24px 0 12px', color: '#1f4e3d', fontWeight: '800', fontFamily: 'var(--font-manrope), sans-serif' }}>{parsedContent}</h1>;
+        case 2: return <h2 key={bIdx} style={{ fontSize: '1.4rem', margin: '20px 0 10px', color: '#1f4e3d', fontWeight: '800', fontFamily: 'var(--font-manrope), sans-serif' }}>{parsedContent}</h2>;
+        case 3: return <h3 key={bIdx} style={{ fontSize: '1.15rem', margin: '16px 0 8px', color: '#1f4e3d', fontWeight: '800', fontFamily: 'var(--font-manrope), sans-serif' }}>{parsedContent}</h3>;
+        default: return <h4 key={bIdx} style={{ fontSize: '1.05rem', margin: '14px 0 6px', color: '#1f4e3d', fontWeight: '800', fontFamily: 'var(--font-manrope), sans-serif' }}>{parsedContent}</h4>;
       }
     }
     
@@ -49,7 +49,7 @@ function parseMarkdown(text: string) {
           {lines.map((line, lIdx) => {
             const content = line.replace(/^\s*[\*\-]\s+/, '');
             return (
-              <li key={lIdx} style={{ marginBottom: '6px', fontSize: '0.92rem', lineHeight: '1.6', color: '#4a5568' }}>
+              <li key={lIdx} style={{ marginBottom: '6px', fontSize: '0.94rem', lineHeight: '1.7', color: '#787878' }}>
                 {parseInlineStyles(content)}
               </li>
             );
@@ -69,7 +69,7 @@ function parseMarkdown(text: string) {
               const cleanLine = line.replace(/^\s*[\*\-]\s+/, '').trim();
               if (!cleanLine) return null;
               return (
-                <li key={lIdx} style={{ marginBottom: '6px', fontSize: '0.92rem', lineHeight: '1.6', color: '#4a5568' }}>
+                <li key={lIdx} style={{ marginBottom: '6px', fontSize: '0.94rem', lineHeight: '1.7', color: '#787878' }}>
                   {parseInlineStyles(cleanLine)}
                 </li>
               );
@@ -82,7 +82,7 @@ function parseMarkdown(text: string) {
     // Regular paragraph block
     const paragraphLines = trimmed.split("\n");
     return (
-      <p key={bIdx} style={{ marginBottom: '14px', fontSize: '0.92rem', lineHeight: '1.6', color: '#4a5568' }}>
+      <p key={bIdx} style={{ marginBottom: '14px', fontSize: '0.94rem', lineHeight: '1.7', color: '#787878' }}>
         {paragraphLines.map((line, lIdx) => (
           <span key={lIdx}>
             {parseInlineStyles(line)}
@@ -107,33 +107,67 @@ function parseInlineStyles(text: string) {
   });
 }
 
+export const revalidate = 60;
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const product = await client.fetch<ProductDetail | null>(productBySlugQuery, { slug });
-  
+  const product = await client
+    .fetch<ProductDetail | null>(productBySlugQuery, { slug })
+    .catch(() => null);
+
+  const imageUrl = product?.productImage
+    ? urlFor(product.productImage).width(1200).auto("format").url()
+    : undefined;
+
   return {
-    title: `${product?.name || 'Product'} | Eriezon Crop Science`,
-    description: product?.description || product?.modeOfAction || "Product details and dosage information.",
+    title: product?.name || "Product",
+    description:
+      (product?.description || product?.modeOfAction || "Product details and dosage information.").slice(0, 160),
+    openGraph: {
+      title: `${product?.name || "Product"} | Eriezon Crop Science India`,
+      description: product?.activeIngredient || product?.category || "Crop protection solution.",
+      images: imageUrl ? [{ url: imageUrl, alt: product?.name || "Product" }] : undefined,
+    },
   };
 }
 
 export default async function ProductDetailPage({ params }: Props) {
   const { slug } = await params;
-  const product = await client.fetch<ProductDetail | null>(productBySlugQuery, { slug });
+  const product = await client
+    .fetch<ProductDetail | null>(productBySlugQuery, { slug })
+    .catch(() => null);
 
   if (!product) {
     notFound();
   }
 
+  const productImageUrl = product.productImage
+    ? urlFor(product.productImage).width(1200).auto("format").url()
+    : null;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    category: product.category,
+    description: product.activeIngredient || product.modeOfAction || product.name,
+    brand: { "@type": "Brand", name: "Eriezon Crop Science India" },
+    ...(productImageUrl ? { image: productImageUrl } : {}),
+  };
+
   return (
-    <article className="container" style={{ padding: '100px 20px 80px' }}>
+    <article className="container" style={{ padding: '172px 20px 88px' }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className={styles.grid}>
         
         {/* Left: Image — Amazon-style magnifier */}
         <div className={styles.imageSection}>
-          {product.productImage ? (
+          {productImageUrl ? (
             <ImageMagnifier
-              src={urlFor(product.productImage).width(1200).url()}
+              src={productImageUrl}
               alt={product.name}
               width={800}
               height={800}
@@ -186,7 +220,7 @@ export default async function ProductDetailPage({ params }: Props) {
       {/* Dosage Table Section */}
       {product.dosageTable && product.dosageTable.length > 0 && (
         <section style={{ marginTop: '80px' }}>
-          <h2 style={{ fontSize: '2rem', marginBottom: '30px', borderLeft: '5px solid #1a6b2e', paddingLeft: '15px' }}>
+          <h2 style={{ fontSize: '2rem', marginBottom: '30px', borderLeft: '5px solid #49a760', paddingLeft: '15px' }}>
             Recommendation for Use
           </h2>
           <div style={{ overflowX: 'auto' }}>

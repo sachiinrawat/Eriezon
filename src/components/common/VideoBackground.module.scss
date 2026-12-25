@@ -5,6 +5,7 @@
   height: 100%;
   overflow: hidden;
   z-index: 0;
+  contain: strict;
 }
 
 .video {
@@ -14,6 +15,7 @@
   height: 100%;
   object-fit: cover;
   z-index: 0;
+  transform: translateZ(0);
 }
 
 .overlay {
@@ -21,9 +23,8 @@
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.55) 0%,
-    rgba(0, 0, 0, 0.78) 100%
+    rgba(31, 78, 61, 0.52) 0%,
+    rgba(31, 78, 61, 0.72) 100%
   );
   z-index: 1;
 }
-

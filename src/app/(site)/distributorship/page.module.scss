@@ -1,4 +1,5 @@
 @use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
 
 /* ─────────────────────────────────────────
    WHY PARTNER — full-bleed image cards
@@ -11,23 +12,32 @@
 
 .sectionHeading {
   text-align: center;
-  font-size: 2.2rem;
+  font-size: clamp(2rem, 3.2vw, 2.6rem);
   font-weight: 800;
   font-family: $font-heading;
-  color: $green-dark;
-  margin-bottom: 48px;
+  color: $text-primary;
+  margin-bottom: 56px;
   position: relative;
 
   &::after {
     content: "";
     position: absolute;
-    bottom: -10px;
-    left: 50%;
+    bottom: -14px;
+    left: calc(50% - 14px);
     transform: translateX(-50%);
-    width: 60px;
-    height: 4px;
+    width: 48px;
+    height: 2px;
+    background-color: $green-primary;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: -14px;
+    left: calc(50% + 22px);
+    width: 12px;
+    height: 2px;
     background-color: $green-accent;
-    border-radius: 2px;
   }
 }
 
@@ -84,8 +94,8 @@
     &::before {
       background: linear-gradient(
         to top,
-        rgba(13, 59, 26, 0.88) 0%,
-        rgba(13, 59, 26, 0.35) 100%
+        rgba(31, 78, 61, 0.92) 0%,
+        rgba(31, 78, 61, 0.35) 100%
       );
     }
 
@@ -160,7 +170,7 @@
    Blends seamlessly from grey → light green
 ───────────────────────────────────────── */
 .processSection {
-  background: linear-gradient(175deg, $bg-grey 0%, #e8f5e9 40%, #dff0df 100%);
+  background: linear-gradient(175deg, $bg-grey 0%, $green-light 55%, #e4f0e7 100%);
   padding: 72px 0 80px;
 }
 
@@ -205,14 +215,14 @@
 }
 
 @keyframes pulseRing {
-  0%   { box-shadow: 0 0 0 0   rgba(26, 107, 46, 0.4); }
-  70%  { box-shadow: 0 0 0 16px rgba(26, 107, 46, 0);   }
-  100% { box-shadow: 0 0 0 0   rgba(26, 107, 46, 0);    }
+  0%   { box-shadow: 0 0 0 0   rgba(73, 167, 96, 0.4); }
+  70%  { box-shadow: 0 0 0 16px rgba(73, 167, 96, 0);   }
+  100% { box-shadow: 0 0 0 0   rgba(73, 167, 96, 0);    }
 }
 
 .processStep {
   background-color: $bg-white;
-  border: 2px solid #c8e6c8;
+  border: 2px solid rgba(73, 167, 96, 0.35);
   border-radius: 50%;
   width: 150px;
   height: 150px;
@@ -267,8 +277,14 @@
    CTA SECTION
 ───────────────────────────────────────── */
 .ctaSection {
-  padding: 80px 0;
+  padding-top: 80px;
+  padding-bottom: 80px;
   text-align: center;
+
+  @media (max-width: 767px) {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
 }
 
 .ctaText {
@@ -280,22 +296,14 @@
 }
 
 .primaryBtn {
+  @include sweep-button($green-primary, $bg-white, $green-accent, $text-primary);
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background-color: $green-primary;
-  color: $bg-white;
-  padding: 14px 32px;
-  border-radius: $radius-btn;
-  font-family: $font-heading;
-  font-weight: 700;
-  font-size: 1.05rem;
-  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  padding: 15px 34px;
+  font-size: 1rem;
 
   &:hover {
-    background-color: $green-dark;
-    color: $bg-white;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 28px rgba(26, 107, 46, 0.28);
+    transform: translateY(-2px);
   }
 }

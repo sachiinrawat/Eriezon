@@ -11,24 +11,26 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   const imageUrl = product.productImage
-    ? urlFor(product.productImage).width(600).url()
-    : "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600&auto=format&fit=crop";
+    ? urlFor(product.productImage).width(640).height(640).fit("crop").auto("format").url()
+    : "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=640&auto=format&fit=crop";
 
   return (
     <Link href={`/products/${product.slug}`} className={styles.card}>
-      {/* Product Image Canvas */}
+      {/* Full-bleed Product Image Stage */}
       <div className={styles.imageArea}>
+        {product.category && (
+          <span className={styles.catTag}>{product.category}</span>
+        )}
         <Image
           src={imageUrl}
           alt={product.name}
-          width={400}
-          height={380}
+          fill
+          sizes="(max-width: 600px) 88vw, (max-width: 1023px) 46vw, 380px"
           className={styles.productImg}
-          priority={false}
         />
       </div>
 
-      {/* Floating Frosted Glass Bottom Capsule */}
+      {/* Bottom panel transforms to KarrasAgro #1f4e3d overlay on hover */}
       <div className={styles.capsule}>
         <div className={styles.capsuleInfo}>
           <h3 className={styles.title}>{product.name}</h3>

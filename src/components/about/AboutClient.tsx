@@ -1,88 +1,17 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { CheckCircle2 } from "lucide-react";
+import { useRevealObserver } from "@/lib/useRevealObserver";
 import styles from "./AboutClient.module.scss";
 
 export default function AboutClient() {
-  const storyRef = useRef<HTMLElement>(null);
-  const storyGraphicRef = useRef<HTMLDivElement>(null);
-  const statsBgRef = useRef<HTMLDivElement>(null);
-  const pillarRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const quoteRef = useRef<HTMLElement>(null);
-  const fadeRefs = useRef<(HTMLElement | HTMLDivElement | null)[]>([]);
-
-  useEffect(() => {
-    let ticking = false;
-
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const scrollY = window.scrollY;
-
-        // ── Stats background parallax ─────────────────────
-        if (statsBgRef.current) {
-          const el = statsBgRef.current.parentElement;
-          if (el) {
-            const rect = el.getBoundingClientRect();
-            const offset = (rect.top + scrollY) - scrollY;
-            const parallax = (scrollY - offset) * 0.3;
-            statsBgRef.current.style.transform = `translateY(${parallax}px)`;
-          }
-        }
-
-        // ── Story graphic subtle float ────────────────────
-        if (storyGraphicRef.current) {
-          const rect = storyGraphicRef.current.getBoundingClientRect();
-          const center = rect.top + rect.height / 2;
-          const vhCenter = window.innerHeight / 2;
-          const parallax = (center - vhCenter) * 0.06;
-          storyGraphicRef.current.style.transform = `translateY(${parallax}px)`;
-        }
-
-        // ── Pillar card bg images parallax ───────────────
-        pillarRefs.current.forEach((card) => {
-          if (!card) return;
-          const rect = card.getBoundingClientRect();
-          const center = rect.top + rect.height / 2;
-          const vhCenter = window.innerHeight / 2;
-          const parallax = (center - vhCenter) * 0.12;
-          const bg = card.querySelector<HTMLElement>(`.${styles.bgImage}`);
-          if (bg) bg.style.transform = `translateY(${parallax}px) scale(1.15)`;
-        });
-
-        // ── Scroll-reveal for fade elements ───────────────
-        fadeRefs.current.forEach((el) => {
-          if (!el) return;
-          const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.88) {
-            el.classList.add(styles.visible);
-          }
-        });
-
-        ticking = false;
-      });
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    // Run once immediately to set initial states
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const addFadeRef = (el: HTMLElement | HTMLDivElement | null) => {
-    if (el && !fadeRefs.current.includes(el)) fadeRefs.current.push(el);
-  };
+  const addFadeRef = useRevealObserver(styles.visible);
 
   return (
     <article className={`container ${styles.aboutContainer}`}>
 
       {/* ── Story Section ──────────────────────────────── */}
-      <section
-        className={styles.storySection}
-        ref={storyRef}
-      >
+      <section className={styles.storySection}>
         <div
           className={`${styles.storyContent} ${styles.fadeUp}`}
           ref={addFadeRef}
@@ -101,10 +30,7 @@ export default function AboutClient() {
 
         <div
           className={`${styles.storyGraphic} ${styles.fadeUp}`}
-          ref={(el) => {
-            storyGraphicRef.current = el;
-            addFadeRef(el);
-          }}
+          ref={addFadeRef}
           style={{ transitionDelay: "0.15s" }}
         >
           <div className={styles.storyGraphicBg} />
@@ -132,10 +58,7 @@ export default function AboutClient() {
       {/* ── Stats Section with parallax bg ─────────────── */}
       <section className={styles.statsSection}>
         {/* Parallax background layer */}
-        <div
-          className={styles.statsBg}
-          ref={statsBgRef}
-        />
+        <div className={styles.statsBg} />
         {/* Dark overlay */}
         <div className={styles.statsOverlay} />
 
@@ -201,10 +124,7 @@ export default function AboutClient() {
             <div
               key={pillar.title}
               className={`${styles.pillarCard} ${styles.fadeUp}`}
-              ref={(el) => {
-                pillarRefs.current[i] = el;
-                addFadeRef(el);
-              }}
+              ref={addFadeRef}
               style={{ transitionDelay: `${i * 0.12}s` }}
             >
               <div
@@ -223,10 +143,7 @@ export default function AboutClient() {
       {/* ── Quote Section ───────────────────────────────── */}
       <section
         className={`${styles.quoteSection} ${styles.fadeUp}`}
-        ref={(el) => {
-          quoteRef.current = el;
-          addFadeRef(el);
-        }}
+        ref={addFadeRef}
       >
         <div className={styles.quoteDecor} aria-hidden="true">&ldquo;</div>
         <div className={styles.quoteContent}>

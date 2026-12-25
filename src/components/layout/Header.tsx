@@ -4,8 +4,9 @@ import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, ChevronDown, X } from "lucide-react";
+import { Menu, ChevronDown, X, MapPin, Phone, Mail } from "lucide-react";
 import { Category } from "@/lib/types";
+import { SITE_INFO } from "@/lib/constants";
 import styles from "./Header.module.scss";
 
 interface HeaderProps {
@@ -31,9 +32,19 @@ export default function Header({ categories = [] }: HeaderProps) {
     const handleScroll = () => {
       setScrolled(window.scrollY > 25);
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileMenuOpen(false);
+        setDropdownOpen(false);
+      }
+    };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   const handleNavClick = () => {
@@ -43,6 +54,27 @@ export default function Header({ categories = [] }: HeaderProps) {
 
   return (
     <header className={`${styles.headerWrapper} ${scrolled ? styles.scrolled : ""}`} suppressHydrationWarning>
+      {/* KarrasAgro-style Top Utility Bar (Eriezon's own info) */}
+      <div className={styles.topBar}>
+        <div className={styles.topBarInner}>
+          <div className={styles.topBarLeft}>
+            <span className={styles.topBarBrand}>{SITE_INFO.name}</span>
+            <span className={styles.topBarItem}>
+              <MapPin size={13} />
+              {SITE_INFO.shortLocation}
+            </span>
+            <a href={SITE_INFO.tollFreeHref} className={styles.topBarItem}>
+              <Phone size={13} />
+              {SITE_INFO.tollFree}
+            </a>
+          </div>
+          <a href={`mailto:${SITE_INFO.email}`} className={styles.topBarGoldTab}>
+            <Mail size={14} />
+            {SITE_INFO.email}
+          </a>
+        </div>
+      </div>
+
       <div className={styles.pillContainer}>
         {/* Logo in frosted white capsule */}
         <Link href="/" className={styles.logoBadge} onClick={handleNavClick} suppressHydrationWarning>
@@ -125,6 +157,7 @@ export default function Header({ categories = [] }: HeaderProps) {
         <button
           className={styles.mobileMenuBtn}
           aria-label="Toggle navigation menu"
+          aria-expanded={mobileMenuOpen}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
           {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}

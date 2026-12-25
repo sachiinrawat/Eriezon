@@ -30,8 +30,8 @@ export default function Loading() {
           />
           <defs>
             <linearGradient id="leafGrad" x1="8" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#4caf50" />
-              <stop offset="100%" stopColor="#0d3b1a" />
+              <stop offset="0%" stopColor="#49a760" />
+              <stop offset="100%" stopColor="#1f4e3d" />
             </linearGradient>
           </defs>
         </svg>

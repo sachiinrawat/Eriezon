@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useState } from "react";
+import { INDIAN_STATES } from "@/lib/constants";
 import styles from "./ContactForm.module.scss";
 
 const formSchema = z.object({
@@ -40,7 +41,7 @@ export default function ContactForm() {
   if (isSuccess) {
     return (
       <div className={styles.form} style={{ textAlign: "center", padding: "60px 40px" }}>
-        <h3 style={{ color: "#1a6b2e", marginBottom: "15px", fontSize: "1.5rem" }}>Thank You!</h3>
+        <h3 style={{ color: "#49a760", marginBottom: "15px", fontSize: "1.5rem" }}>Thank You!</h3>
         <p>Your message has been received. Our team will get back to you shortly.</p>
         <button 
           onClick={() => setIsSuccess(false)} 
@@ -77,12 +78,9 @@ export default function ContactForm() {
         <label className={styles.label}>State</label>
         <select className={styles.select} {...register("state")}>
           <option value="">Select State</option>
-          <option value="Maharashtra">Maharashtra</option>
-          <option value="Madhya Pradesh">Madhya Pradesh</option>
-          <option value="Gujarat">Gujarat</option>
-          <option value="Karnataka">Karnataka</option>
-          <option value="Andhra Pradesh">Andhra Pradesh</option>
-          {/* Add more states as needed */}
+          {INDIAN_STATES.map((state) => (
+            <option key={state} value={state}>{state}</option>
+          ))}
         </select>
         {errors.state && <p className={styles.error}>{errors.state.message}</p>}
       </div>

@@ -1,3 +1,6 @@
+import { urlFor } from "@/sanity/lib/image";
+import type { Crop } from "@/lib/types";
+
 export interface CropCalendarStage {
   stage: string;
   period: string;
@@ -229,3 +232,20 @@ export const FALLBACK_CROPS: CropSolutionData[] = [
     ]
   }
 ];
+
+const DEFAULT_CROP_IMAGE =
+  "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=800&auto=format&fit=crop";
+
+export function getCropImageUrl(
+  crop: Pick<Crop, "cropImage">,
+  width = 800,
+  height = 560
+): string {
+  if (crop.cropImage?.asset) {
+    return urlFor(crop.cropImage).width(width).height(height).auto("format").url();
+  }
+  if (typeof crop.cropImage === "string" && crop.cropImage.trim()) {
+    return crop.cropImage;
+  }
+  return DEFAULT_CROP_IMAGE;
+}

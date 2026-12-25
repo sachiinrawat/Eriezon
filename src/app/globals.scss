@@ -16,10 +16,11 @@ html,
 body {
   max-width: 100vw;
   overflow-x: clip;
-  background-color: $bg-grey;
-  color: $text-primary;
+  background-color: $bg-white;
+  color: $text-secondary;
   font-family: $font-body;
-  line-height: 1.55;
+  font-weight: 500;
+  line-height: 1.75;
 }
 
 h1,
@@ -29,19 +30,21 @@ h4,
 h5,
 h6 {
   font-family: $font-heading;
-  font-weight: 700;
-  color: $green-dark;
+  font-weight: 800;
+  color: $text-primary;
+  line-height: 1.2;
+  letter-spacing: 0;
   margin-bottom: 1rem;
 }
 
 /* ── Custom Scrollbar ── */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f0f4f1;
+  background: $bg-grey;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -56,14 +59,14 @@ h6 {
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: $green-primary #f0f4f1;
+  scrollbar-color: $green-primary $bg-grey;
 }
 
 a {
   color: inherit;
   text-decoration: none;
-  transition: color 0.2s ease;
-  
+  transition: color 0.3s ease;
+
   &:hover {
     color: $green-primary;
   }
@@ -88,7 +91,7 @@ button {
   max-width: $max-width;
   margin: 0 auto;
   padding: 0 $section-pad-mobile;
-  
+
   @media (min-width: 1024px) {
     padding: 0 $section-pad-desktop;
   }

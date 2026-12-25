@@ -119,7 +119,7 @@ export default function ProductList(props: ProductListProps) {
     <Suspense
       fallback={
         <div className="container" style={{ padding: "140px 0", textAlign: "center" }}>
-          <h3 style={{ color: "#1a6b2e", fontFamily: "var(--font-heading)" }}>
+          <h3 style={{ color: "#49a760", fontFamily: "var(--font-manrope), sans-serif" }}>
             Loading products...
           </h3>
         </div>
